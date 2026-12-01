@@ -12,8 +12,8 @@
     "loc": "kazan",
     "start": "2027-01-02",
     "end": "2027-01-06",
-    "seats": 7,
-    "taken": 0
+    "seats": 12,
+    "taken": 7
   },
   {
     "id": "sochi-2027-01-17",
