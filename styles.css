@@ -634,6 +634,14 @@ h2 em, .hero__title em, .courts h3 em { font-style: italic; font-weight: 400; co
 .clay-label i { display: block; width: 36px; height: 1px; background: rgba(255,255,255,.6); margin: 6px 0; }
 .tile .clay-label { justify-content: flex-start; padding-top: 34%; }
 
+/* ============ Четыре плитки локаций ============ */
+.tiles { grid-template-columns: repeat(4, 1fr); }
+.tile__cap b { font-size: 26px; }
+@media (max-width: 900px) {
+  .tiles { grid-template-columns: 1fr 1fr; }
+  .tile:last-child { grid-column: auto; aspect-ratio: 4 / 5; }
+}
+
 /* ============ Мобильная версия ============ */
 .topbar__short { display: none; }
 @media (max-width: 600px) {

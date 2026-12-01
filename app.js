@@ -30,6 +30,17 @@ const LOCATIONS = {
     photos: [],
     art: 'clay', // текстовая плашка цвета грунта вместо фото
   },
+  kazan: {
+    place: 'Казань, ГРК «Дубай»', short: 'Казань',
+    title: 'Новогодний теннисный кемп',
+    category: 'Новогодний кемп',
+    priceOne: 39000, pricePair: null,
+    priceSmall: 'одноместное — 45 000 ₽ · парам −20%', // строка под ценой в карточке
+    pairNote: 'парам скидка 20% — точную сумму подтвердим',
+    note: 'при двухместном размещении, спорт-пакет включён',
+    features: ['12 ч на корте + 4 ч ОФП', 'Видеоразбор', 'Баня и арома-парение', 'Дом в 15 м от корта', 'Праздничный ужин'],
+    photos: ['img/kazan-1.jpg', 'img/kazan-2.jpg'],
+  },
 };
 // ======================================================
 
@@ -76,7 +87,7 @@ function renderCamps() {
       : `<p class="camp__seats">● Набор открыт · до ${c.seats} человек</p>`;
     const price = L.priceOne == null
       ? 'Цена <b>по запросу</b>'
-      : `От <b>${fmtPrice(L.priceOne)}</b><small>пара — ${fmtPrice(L.pricePair)}</small>`;
+      : `От <b>${fmtPrice(L.priceOne)}</b><small>${L.priceSmall || `пара — ${fmtPrice(L.pricePair)}`}</small>`;
     const n = days(c.start, c.end);
     return `
     <button class="camp ${isSold(c) ? 'is-sold' : ''}" data-apply="${c.id}" style="animation-delay:${i * 50}ms" aria-label="${L.title}, ${fmtRange(c.start, c.end)}">
@@ -149,7 +160,9 @@ function setupForm(form) {
     total.hidden = false;
     total.innerHTML = L.priceOne == null
       ? 'Стоимость: <b>по запросу</b> <span>· пришлём программу и цену</span>'
-      : `Стоимость: <b>${fmtPrice(pair ? L.pricePair : L.priceOne)}</b> ${pair ? 'за двоих' : 'за одного'} <span>· ${L.note}</span>`;
+      : pair && L.pricePair == null
+        ? `Стоимость: <b>${fmtPrice(L.priceOne)}</b> за одного <span>· ${L.pairNote}</span>`
+        : `Стоимость: <b>${fmtPrice(pair ? L.pricePair : L.priceOne)}</b> ${pair ? 'за двоих' : 'за одного'} <span>· ${L.note}</span>`;
   };
   form.updateTotal = updateTotal;
   form.participant.addEventListener('change', updateTotal);
