@@ -63,6 +63,10 @@
     .mk-day dt { font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
     .mk-day dd { margin: 0; color: var(--ink-2); }
     @media (min-width: 861px) { .mk-days { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); } }
+    .mk-camp { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+    .mk-camp img { width: 100%; height: auto; aspect-ratio: 3/4; object-fit: cover; border-radius: var(--r-sm); display: block; }
+    @media (max-width: 860px) { .mk-camp { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -16px; padding: 0 16px; scroll-padding-inline: 16px; scrollbar-width: none; }
+      .mk-camp::-webkit-scrollbar { display: none; } .mk-camp img { flex: none; width: 62%; min-width: 0; scroll-snap-align: start; } }
     @media (max-width: 860px) {
       .mk-hero { grid-template-columns: 1fr; gap: 28px; padding-top: 32px; }
       .mk-list, .mk-prices { grid-template-columns: 1fr; }
@@ -199,6 +203,18 @@
         <dt>10:00</dt><dd>Завтрак-фуршет</dd>
         <dt>11:30</dt><dd>Выезд</dd>
       </dl></details>
+    </div>
+  </section>
+
+  <section class="mk-sec" id="photos">
+    <h2>Как проходят <em>наши кемпы</em></h2>
+    <p class="mk-note" style="margin:-8px 0 20px">Фото с прошлых кемпов: тренеры, группы и атмосфера, которые ждут вас в Казани.</p>
+    <div class="mk-camp">
+      <img src="../img/kazan/camp-1.jpg" alt="Тренер ставит хват ракетки юным участникам на тренировке" loading="lazy" decoding="async" width="720" height="960">
+      <img src="../img/kazan/camp-2.jpg" alt="Тренер показывает удар справа ученице на корте у скалы" loading="lazy" decoding="async" width="720" height="960">
+      <img src="../img/kazan/camp-3.jpg" alt="Группа кемпа на корте — весёлая разминка с ракетками" loading="lazy" decoding="async" width="720" height="960">
+      <img src="../img/kazan/camp-4.jpg" alt="Участники кемпа отрабатывают удар справа на корте среди пальм" loading="lazy" decoding="async" width="720" height="960">
+      <img src="../img/kazan/camp-5.jpg" alt="Тренировка на корте: игроки работают в паре с тренером" loading="lazy" decoding="async" width="720" height="960">
     </div>
   </section>
 
